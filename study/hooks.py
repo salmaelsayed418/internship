@@ -5,6 +5,15 @@ app_description = "study"
 app_email = "salma@gmail.com"
 app_license = "mit"
 
+
+doc_events = {
+    "Project": 
+    {
+        "before_save": "study.api.function_project"
+    }
+}
+
+
 # Apps
 # ------------------
 
