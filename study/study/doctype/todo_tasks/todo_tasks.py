@@ -6,11 +6,19 @@ from frappe.model.document import Document
 
 
 class Todotasks(Document):
+	def on_submit(self): 
+		doc = frappe.new_doc("Material Request")
+		doc.item_code = self.item
+		doc.item_name = self.item 
+		doc.rate = self.rate 
+		doc.qty = self.quantity
+		doc.insert()
 		    
 	def before_submit(self):
 		self.functionsss()
 	def before_save(self): 
 		self.function()
+		self.confirmation_date = frappe.utils.today()
 
 
 	def functionsss(self):

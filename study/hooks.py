@@ -10,6 +10,11 @@ doc_events = {
     "Project": 
     {
         "before_save": "study.api.function_project"
+    }, 
+
+    "Purchase Order" : 
+    {
+        "on_submit" : "study.api.purchase_order_on_submit"
     }
 }
 
@@ -52,7 +57,7 @@ doc_events = {
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {"Material Request" : "public/js/material_request.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -157,13 +162,13 @@ doc_events = {
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
+scheduler_events = {
 # 	"all": [
 # 		"study.tasks.all"
 # 	],
-# 	"daily": [
-# 		"study.tasks.daily"
-# 	],
+  	"daily": [
+ 		"study.study.doctype.plan.plan.check_expired_discounts"
+ 	],
 # 	"hourly": [
 # 		"study.tasks.hourly"
 # 	],
@@ -173,7 +178,7 @@ doc_events = {
 # 	"monthly": [
 # 		"study.tasks.monthly"
 # 	],
-# }
+}
 
 # Testing
 # -------
@@ -255,4 +260,8 @@ doc_events = {
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
+
+
+
+
 

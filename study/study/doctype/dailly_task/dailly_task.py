@@ -3,11 +3,13 @@
 
 import frappe
 from frappe.model.document import Document
+ 
 
 
 class daillytask(Document):
     def before_save(self):
         self.count_tasks()
+        
 
     def on_submit(self):
         number= 0
@@ -18,7 +20,7 @@ class daillytask(Document):
             doc.text  = x.text_juqy
             doc.counter = x.counter
             number +=1
-            doc.user = self.manager 
+            doc.manager = self.manager 
             doc.insert()
         frappe.msgprint(f"{number} todo tasks created .....")
 
@@ -30,3 +32,4 @@ class daillytask(Document):
             filters={"user": x.user}
         )
 
+   
